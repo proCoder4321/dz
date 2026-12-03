@@ -1,15 +1,12 @@
-minn = float('inf')
-def tr(numm):
-    s=''
-    while numm:
-        s = str(numm%3)+s
-        numm//=3
-    return s
-for n in range(1000):
-    r = tr(n)
-    r = r+str(n%3)
-    r = int(r, 3)
-    if len(str(r))==3:
-        if r<minn:
-            minn=r
-print(minn)
+for n in range(2, 100):
+    r = bin(n)[2:]
+    for i in range(3):
+        if r.count('1')==r.count('0'):
+            r =r+r[-1]
+        elif r.count('1')>r.count('0'):
+            r=r+'0'
+        else:
+            r=r+'1'
+    r=int(r, 2)
+    if r%4==0 and r%8!=0:
+        print(n)
