@@ -1,10 +1,8 @@
 import itertools as t
-a = 'ЛЕВИОСА'
-gl = 'ЕИОА'
-sgl='ЛВС'
-ans = 0
-sp = [y for y in t.permutations(a)]
+a = sorted('АЛГОРИТМ')
+sp = sorted([x for x in t.product(a, repeat=4)])
+k=0
 for x in sp:
-    if x[0] not in gl and x[3] not in sgl:
-        ans += 1
-print(ans)
+    k+=1
+    if x[-1]=='М' and x[-2]=='И':
+        print(k)
