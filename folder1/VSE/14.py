@@ -1,7 +1,13 @@
-for x in range(0, 17):
-    a = 1*17**3+0+x*17+0
-    b = 15*17**4+0+x*17**2+15*17+15
-    s = a+b
-    if s%13==0:
-        print(s//13)
-        break
+max0=0
+def pt(n):
+    s=''
+    while n:
+        s=str(n%5)+s
+        n//=5
+    return s
+for x in range(1, 2006):
+    a = 5**150+5**98-x
+    b=pt(a)
+    max0=max(max0, b.count('0'))
+    if b.count('0')==max0:
+        print(x)
