@@ -1,23 +1,17 @@
 with open('17.txt') as f:
     a = [int(x) for x in f]
-ans=0
-summ=[]
+ans=[]
+summ=0
 minn=float('inf')
-for i in a:
-    if len(str(abs(i)))==4:
-        summ.append(i)
-summ=sum(summ)
+for j in a:
+    summ+=j
 for i in range(len(a)-2):
     t=(a[i], a[i+1], a[i+2])
-    s=0
-    p1=1
+    tr=[x for x in t if len(str(abs(x)))==3]
+    p=1
     for j in t:
-        p1*=j
-        if len(str(abs(j)))==3:
-            s+=1
-    if s==2:
-        if p1>summ:
-            ans+=1
-        if p1<minn:
-            minn=p1
-print(ans, abs(minn))
+        p*=j
+    if len(tr)==2 and p>summ:
+        ans.append(t)
+        minn=min(minn,p)
+print(len(ans), abs(minn))
