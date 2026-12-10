@@ -1,16 +1,14 @@
 with open('17.txt') as f:
     a = [int(x) for x in f]
-summ = []
+ans=[]
+min1=float('inf')
 maxx=0
-for x in a:
-    if x%6==0:
-        summ.append(x)
-summ= min(summ)
-ans=0
+for i in a:
+    if i%6==0:
+        min1=min(min1,i)
 for i in range(len(a)-1):
     t=(a[i], a[i+1])
-    if t[0]%summ==0 and t[1]%summ==0:
-        ans+=1
-        if sum(t)>maxx:
-            maxx=sum(t)
-print(ans, maxx)
+    if a[i]%min1==0 and a[i+1]%min1==0:
+        ans.append(t)
+        maxx=max(maxx, sum(t))
+print(len(ans), maxx)
