@@ -1,8 +1,9 @@
 import itertools as t
-a = sorted('АЛГОРИТМ')
-sp = sorted([x for x in t.product(a, repeat=4)])
-k=0
+a = sorted('КИДАЛА')
+sp = sorted([x for x in t.permutations(a, r=5)])
+ans=0
 for x in sp:
-    k+=1
-    if x[-1]=='М' and x[-2]=='И':
-        print(k)
+    x=''.join(x)
+    if 'АА' not in x:
+        ans+=1
+print(ans)
