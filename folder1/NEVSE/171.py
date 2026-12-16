@@ -1,17 +1,30 @@
-with open('17.txt') as f:
+with open('17_11236.txt') as f:
     a = [int(x) for x in f]
 ans=[]
-mzx=0
-maxx=0
+maxsum=0
 minn=float('inf')
-for i in a:
-    if i%10==4:
-        mzx=max(mzx,i)
-        minn=min(minn,i)
-aaa=mzx+minn
-for i in range(len(a)-1):
-    t=(a[i], a[i+1])
-    if sum(t)>aaa:
+maxx=float('-inf')
+for j in a:
+    if len(str(abs(j)))==2:
+        minn=min(minn, j)
+minn=minn**2
+for j in a:
+    if len(str(abs(j)))==4:
+        if abs(j)%10==1:
+            maxx=max(maxx, j)
+for i in range(len(a)-2):
+    t=(a[i], a[i+1], a[i+2])
+    o=0
+    p=1
+    summ=0
+    for j in t:
+        summ+=abs(j)
+    for j in t:
+        if j>minn:
+            o+=1
+    for i in t:
+        p*=abs(i)
+    if o==2 and p%maxx==0:
         ans.append(t)
-        maxx=max(maxx, sum(t))
-print(len(ans), maxx)
+        maxsum=max(maxsum,summ)
+print(len(ans), maxsum)
